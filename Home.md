@@ -1,3 +1,5 @@
+## Welcome to the SSN Ontology resource center @ OEG UPM
+
 This is the initial page for the resource center that we are creating for the usage and better understanding of the [SSN Ontology](http://purl.oclc.org/NET/ssnx/ssn), which resulted from the work of the [W3C Semantic Sensor Network Incubator Group](http://www.w3.org/2005/Incubator/ssn/) and whose main documentation can be found in the [final report](http://www.w3.org/2005/Incubator/ssn/XGR-ssn-20110628/) of that group.
 
 If you want to cite this ontology, you can use the following reference
@@ -6,4 +8,4 @@ If you want to cite this ontology, you can use the following reference
 
 We will be placing in this repository all types of examples of the recommended usage of this ontology.
 
-* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN] (not deployed in practice yet)
+* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN], _not deployed in practice yet_

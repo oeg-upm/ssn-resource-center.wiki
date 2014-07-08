@@ -93,7 +93,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
             "@id": "crtm:resultadoValidacion/111222333-2002-05-30T09:30:10+02:00",
             "@type": "estrnttp:CardValidationSensorOutput",
             "ssn:isProducedBy": "crtm:dpaypoint/444555666",
-            "ssn:value": {
+            "ssn:hasValue": {
                 "@id":"crtm:resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value",
                 "@type":"estrnttp:CardValidationObservationValue",
                 "estrnttp:validationType": "http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant"
@@ -119,7 +119,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
        dc:identifier "111222333-2002-05-30T09:30:10+02:00" .
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationSensorOutput>;
        <http://purl.oclc.org/NET/ssnx/ssn#isProducedBy> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/dpaypoint/444555666>;
-       <http://purl.oclc.org/NET/ssnx/ssn#value> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value> .
+       <http://purl.oclc.org/NET/ssnx/ssn#hasValue> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value> .
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationObservationValue>;
        <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#validationType> <http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant> .
     <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#entradaUsuario> a <http://purl.oclc.org/NET/ssnx/ssn#Property>;

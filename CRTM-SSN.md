@@ -8,7 +8,7 @@ We will focus for the time being on the Skeleton and Data parts of the SSN Ontol
 
 To facilitate the reading and understanding of the examples that follow, we will use the following diagram to represent the basic concepts that we will be making use of:
 
-`Include basic diagram of the SSN Ontology`
+![An excerpt of the Skeleton and Data parts of the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/SSNOntology-excerpt.png)
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 

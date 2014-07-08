@@ -64,22 +64,23 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
             "ssn:observes": {
                 "@type": "@id"
             },
+            "ssn:observationResultTime": {
+                "@type": "xsd:dateTime"
+            },
             "estrnttp:validationType": {
                 "@type": "@id"
-            },
-            "estrnttp:validationTime": {
-                "@type": "xsd:dateTime"
             }
         },
         "@id": "crtm:observacion/111222333-2002-05-30T09:30:10+02:00",
         "@type": "estrnttp:CardValidationObservation",
         "dcterms:title": "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00",
         "dcterms:identifier": "111222333-2002-05-30T09:30:10+02:00",
-        "sss:observedBy": {
+        "ssn:observedBy": {
             "@id":"crtm:dpaypoint/444555666",
             "@type":"estrnttp:CardValidationSensor"
         },
-        "sss:observedProperty": {
+        "ssn:observationResultTime": "2002-05-30T09:30:10+02:00",
+        "ssn:observedProperty": {
             "@id": "estrnttp:entradaUsuario",
             "@type": "ssn:Property",
             "ssn:isPropertyOf": "crtm:ttp/111222333"
@@ -95,8 +96,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
             "ssn:value": {
                 "@id":"crtm:resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value",
                 "@type":"estrnttp:CardValidationObservationValue",
-                "estrnttp:validationType": "http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant",
-                "estrnttp:validationTime": "2002-05-30T09:30:10+02:00"
+                "estrnttp:validationType": "http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant"
             }
         }
     }

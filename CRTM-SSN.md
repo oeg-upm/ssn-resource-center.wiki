@@ -110,7 +110,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/observacion/111222333-2002-05-30T09:30:10+02:00> a     <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationObservation>;
-   dc:title "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00";
+       dc:title "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00";
        <http://purl.oclc.org/NET/ssnx/ssn#featureOfInterest> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333>;
        <http://purl.oclc.org/NET/ssnx/ssn#observationResult> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00>;
        <http://purl.oclc.org/NET/ssnx/ssn#observationResultTime> "2002-05-30T09:30:10+02:00"^^xsd:dateTime;

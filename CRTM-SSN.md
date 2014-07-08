@@ -18,7 +18,15 @@ This ontology is available at XXXXXXXXXXX
 
 ## A transport card validation example
 
-Let us know imagine that a user with transport card number 111222333 uses his card to enter into the Metro system on the XXXXX at XXXXXXXX, using the sensor with number 444555666.
+Let us know imagine that a user with transport card number 111222333 uses his card to enter into the Metro system in Madrid on May 30th, 2002, ten seconds after 9:30am, assuming that we are using the timezone GMT+02:00, using the sensor with number 444555666.
+
+The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
+
+`Include instances of the SSN usage`
+
+And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following files: 
+* JSON-LD: <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
+* Turtle: <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.ttl>
 
 
 

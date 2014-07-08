@@ -8,4 +8,4 @@ If you want to cite this ontology, you can use the following reference
 
 We will be placing in this repository all types of examples of the recommended usage of this ontology.
 
-* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN], _not deployed in practice yet_
+* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN](CRTM-SSN), _not deployed in practice yet_

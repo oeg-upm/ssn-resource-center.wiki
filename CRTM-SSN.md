@@ -22,7 +22,7 @@ Let us know imagine that a user with transport card number 111222333 uses his ca
 
 The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
 
-`Include instances of the SSN usage`
+![A Diagram of an example of a card validation](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/CardValidationExample.png)
 
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
 ### JSON-LD

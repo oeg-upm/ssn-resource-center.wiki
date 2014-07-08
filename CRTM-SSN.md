@@ -12,7 +12,7 @@ To facilitate the reading and understanding of the examples that follow, we will
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 
-`Include specialised diagram of the transport card validation ontology`
+![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/CardValidationOntology.png)
 
 This ontology is available at XXXXXXXXXXX
 

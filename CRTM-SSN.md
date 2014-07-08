@@ -25,7 +25,9 @@ The graphical view of the instances that would be generated of the previous onto
 `Include instances of the SSN usage`
 
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
-* JSON-LD: <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
+### JSON-LD
+
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
 
     {
         "@context": {
@@ -99,7 +101,9 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
         }
     }
 
-* Turtle: <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.ttl>
+### Turtle
+
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.ttl>
 
     @prefix dc: <http://purl.org/dc/terms/> .
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

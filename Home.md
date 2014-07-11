@@ -10,4 +10,4 @@ We will be placing in this repository all types of examples of the recommended u
 
 * Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN](CRTM-SSN), _not deployed in practice yet_
 
-We will be also describing [modelling practices](modelling practices) and maintain an FAQ [FAQ](FAQ)
+We will be also describing [modelling guidelines and recipes](Modelling Guidelines) and maintain an FAQ [FAQ](FAQ)

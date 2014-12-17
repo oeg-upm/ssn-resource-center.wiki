@@ -135,7 +135,6 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
 
-{
 SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
 WHERE {
 	?obs a ttp:CardValidationObservation .
@@ -150,14 +149,12 @@ WHERE {
 	?obs ssn:observedProperty ?property .
 	FILTER(month(?time)=8 && year(?time)=2013)
 } LIMIT 100
-}
 
 ### A card charge query
-This SPARQL query returns 100 validation records for January 2014. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
+This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardChargeQueryExample.sparql>
 
-{
 SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloCarga) (?type AS ?tipoCarga) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dsalepoint)
 WHERE {
 	?obs a ttp:CardChargeObservation .
@@ -172,4 +169,3 @@ WHERE {
 	?obs ssn:observedProperty ?property .
 	FILTER(month(?time)=8 && year(?time)=2013)
 } LIMIT 100
-}

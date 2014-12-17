@@ -135,20 +135,20 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
 
-SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
-WHERE {
-	?obs a ttp:CardValidationObservation .
-	?obs ssn:observationResultTime ?time .
-	?obs ssn:observedBy ?observedBy . 
-	?obs ssn:featureOfInterest ?feature . 
-	?obs ssn:observationResult ?sensorOutput . 
-	?sensorOutput ssn:hasValue ?obsValue .
-	?obsValue ttp:validationTitle ?title .
-	?obsValue ttp:validationProfile ?profile .
-	?obsValue ttp:validationType ?type .
-	?obs ssn:observedProperty ?property .
-	FILTER(month(?time)=8 && year(?time)=2013)
-} LIMIT 100
+    SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
+    WHERE {
+        ?obs a ttp:CardValidationObservation .
+        ?obs ssn:observationResultTime ?time .
+        ?obs ssn:observedBy ?observedBy . 
+        ?obs ssn:featureOfInterest ?feature . 
+        ?obs ssn:observationResult ?sensorOutput . 
+        ?sensorOutput ssn:hasValue ?obsValue .
+        ?obsValue ttp:validationTitle ?title .
+        ?obsValue ttp:validationProfile ?profile .
+        ?obsValue ttp:validationType ?type .
+        ?obs ssn:observedProperty ?property .
+        FILTER(month(?time)=8 && year(?time)=2013)
+    } LIMIT 100
 
 ### A card charge query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.

@@ -130,7 +130,46 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
 ## Query examples
 We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
 
-### Query example for card validations
+### A card validation query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
+
+{
+SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
+WHERE {
+	?obs a ttp:CardValidationObservation .
+	?obs ssn:observationResultTime ?time .
+	?obs ssn:observedBy ?observedBy . 
+	?obs ssn:featureOfInterest ?feature . 
+	?obs ssn:observationResult ?sensorOutput . 
+	?sensorOutput ssn:hasValue ?obsValue .
+	?obsValue ttp:validationTitle ?title .
+	?obsValue ttp:validationProfile ?profile .
+	?obsValue ttp:validationType ?type .
+	?obs ssn:observedProperty ?property .
+	FILTER(month(?time)=8 && year(?time)=2013)
+} LIMIT 100
+}
+
+### A card charge query
+This SPARQL query returns 100 validation records for January 2014. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
+
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardChargeQueryExample.sparql>
+
+{
+SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloCarga) (?type AS ?tipoCarga) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dsalepoint)
+WHERE {
+	?obs a ttp:CardChargeObservation .
+	?obs ssn:observationResultTime ?time .
+	?obs ssn:observedBy ?observedBy . 
+	?obs ssn:featureOfInterest ?feature . 
+	?obs ssn:observationResult ?sensorOutput . 
+	?sensorOutput ssn:hasValue ?obsValue .
+	?obsValue ttp:chargeTitle ?title .
+	?obsValue ttp:chargeProfile ?profile .
+	?obsValue ttp:chargeType ?type .
+	?obs ssn:observedProperty ?property .
+	FILTER(month(?time)=8 && year(?time)=2013)
+} LIMIT 100
+}

@@ -126,3 +126,6 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
        <http://purl.oclc.org/NET/ssnx/ssn#isPropertyOf> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333> .
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/dpaypoint/444555666> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationSensor> .
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#TarjetaTransporte> .
+
+## Query examples
+We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users.

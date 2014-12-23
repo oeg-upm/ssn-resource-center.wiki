@@ -215,162 +215,45 @@ We can now specialise this skeleton with the types of observations, sensors, pro
       "isPattern": "false"
     },
 
+## JSON-LD and RDF turtle examples
 
+The corresponding JSON-LD and RDF Turtle representations of the previous examples are provided in the following code snippets and files: 
 
-![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/CardValidationOntology.png)
+### JSON-LD for excerpt 1
 
-This ontology is available at XXXXXXXXXXX
-
-## A transport card validation example
-
-Let us know imagine that a user with transport card number 111222333 uses his card to enter into the Metro system in Madrid on May 30th, 2002, ten seconds after 9:30am, assuming that we are using the timezone GMT+02:00, using the sensor with number 444555666.
-
-The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
-
-![A Diagram of an example of a card validation](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/CardValidationExample.png)
-
-And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
-### JSON-LD
-
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
+<http://oeg-upm.github.io/ssn-resource-center/usage-examples/Santander/noiseSensorExample.jsonld>
 
     {
-        "@context": {
-            "ssn": "http://purl.oclc.org/NET/ssnx/ssn#",
-            "estrn": "http://vocab.linkeddata.es/datosabiertos/def/transporte/transportePublico#",
-            "estrnttp": "http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#",
-            "crtm": "http://crtm.linkeddata.es/datosabiertos/recurso/transporte/",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-            "org": "http://www.w3.org/ns/org#",
-            "s": "http://schema.org/",
-            "dcterms": "http://purl.org/dc/terms/",
-            "ssn:observationResult": {
-                "@type": "@id"
-            },
-            "ssn:observedBy": {
-                "@type": "@id"
-            },
-            "ssn:hasValue": {
-                "@type": "@id"
-            },
-            "ssn:observedProperty": {
-                "@type": "@id"
-            },
-            "ssn:isPropertyOf": {
-                "@type": "@id"
-            },
-            "ssn:featureOfInterest": {
-                "@type": "@id"
-            },
-            "ssn:isProducedBy": {
-                "@type": "@id"
-            },
-            "ssn:observes": {
-                "@type": "@id"
-            },
-            "ssn:observationResultTime": {
-                "@type": "xsd:dateTime"
-            },
-            "estrnttp:validationType": {
-                "@type": "@id"
-            }
-        },
-        "@id": "crtm:observacion/111222333-2002-05-30T09:30:10+02:00",
-        "@type": "estrnttp:CardValidationObservation",
-        "dcterms:title": "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00",
-        "dcterms:identifier": "111222333-2002-05-30T09:30:10+02:00",
+        "@context": "https://github.com/oeg-upm/ssn-resource-center/blob/master/json-ld/ssnContext.json",
+        "@id": "http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91/2014-12-11T172101000000Z",
+        "@type": "ssn:Observation",
+        "dcterms:title": "Observación realizada por el sensor urn:x-iot:smartsantander:u7jcfa:fixed:t91 en el instante de tiempo 2014-12-11T17:21:01.000000Z"@es,
+        "dcterms:title": "Observation made by sensor urn:x-iot:smartsantander:u7jcfa:fixed:t91 at time instant 2014-12-11T17:21:01.000000Z"@en,
+        "dcterms:identifier": "smartsantander/u7jcfa-fixed-t91/2014-12-11T172101000000Z",
         "ssn:observedBy": {
-            "@id":"crtm:dpaypoint/444555666",
-            "@type":"estrnttp:CardValidationSensor"
+            "@id":"http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91",
+            "@type":"xxx:NoiseSensor"
         },
-        "ssn:observationResultTime": "2002-05-30T09:30:10+02:00",
+        "ssn:observationResultTime": "2014-12-11T17:21:01.000000Z",
         "ssn:observedProperty": {
-            "@id": "estrnttp:entradaUsuario",
+            "@id": "xxx:noiseLevel",
             "@type": "ssn:Property",
-            "ssn:isPropertyOf": "crtm:ttp/111222333"
+            "ssn:isPropertyOf": "xxx:NoiseSensor"
         },
         "ssn:featureOfInterest": {
-            "@id":"crtm:ttp/111222333",
-            "@type":"estrnttp:TarjetaTransporte"
+            "@id":"xxx:noise",
+            "@type":"xxx:Noise"
         },
         "ssn:observationResult": {
-            "@id": "crtm:resultadoValidacion/111222333-2002-05-30T09:30:10+02:00",
-            "@type": "estrnttp:CardValidationSensorOutput",
-            "ssn:isProducedBy": "crtm:dpaypoint/444555666",
+            "@id": "http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91/2014-12-11T172101000000Z/result",
+            "@type": "ssn:SensorOutput",
+            "ssn:isProducedBy": "http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91",
             "ssn:hasValue": {
-                "@id":"crtm:resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value",
-                "@type":"estrnttp:CardValidationObservationValue",
-                "estrnttp:validationType": "http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant"
+                "@id":"http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91/2014-12-11T172101000000Z/value",
+                "@type":"xxx:NoiseObservationValue",
+                "xxx:value": "2.34867556744404e-310"
             }
         }
     }
 
 ### Turtle
-
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.ttl>
-
-    @prefix dc: <http://purl.org/dc/terms/> .
-    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-    <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/observacion/111222333-2002-05-30T09:30:10+02:00> a     <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationObservation>;
-       dc:title "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00";
-       <http://purl.oclc.org/NET/ssnx/ssn#featureOfInterest> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333>;
-       <http://purl.oclc.org/NET/ssnx/ssn#observationResult> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00>;
-       <http://purl.oclc.org/NET/ssnx/ssn#observationResultTime> "2002-05-30T09:30:10+02:00"^^xsd:dateTime;
-       <http://purl.oclc.org/NET/ssnx/ssn#observedBy> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/dpaypoint/444555666>;
-       <http://purl.oclc.org/NET/ssnx/ssn#observedProperty> <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#entradaUsuario>;
-       dc:identifier "111222333-2002-05-30T09:30:10+02:00" .
-    <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationSensorOutput>;
-       <http://purl.oclc.org/NET/ssnx/ssn#isProducedBy> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/dpaypoint/444555666>;
-       <http://purl.oclc.org/NET/ssnx/ssn#hasValue> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value> .
-    <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/resultadoValidacion/111222333-2002-05-30T09:30:10+02:00/value> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationObservationValue>;
-       <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#validationType> <http://crtm.linkeddata.es/datosabiertos/kos/transporte/tipoValidacion/ant> .
-    <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#entradaUsuario> a <http://purl.oclc.org/NET/ssnx/ssn#Property>;
-       <http://purl.oclc.org/NET/ssnx/ssn#isPropertyOf> <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333> .
-    <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/dpaypoint/444555666> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#CardValidationSensor> .
-    <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#TarjetaTransporte> .
-
-## Query examples
-We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
-
-### A card validation query
-This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
-
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
-
-    SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
-    WHERE {
-        ?obs a ttp:CardValidationObservation .
-        ?obs ssn:observationResultTime ?time .
-        ?obs ssn:observedBy ?observedBy . 
-        ?obs ssn:featureOfInterest ?feature . 
-        ?obs ssn:observationResult ?sensorOutput . 
-        ?sensorOutput ssn:hasValue ?obsValue .
-        ?obsValue ttp:validationTitle ?title .
-        ?obsValue ttp:validationProfile ?profile .
-        ?obsValue ttp:validationType ?type .
-        ?obs ssn:observedProperty ?property .
-        FILTER(month(?time)=8 && year(?time)=2013)
-    } LIMIT 100
-
-### A card charge query
-This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
-
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardChargeQueryExample.sparql>
-
-    SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloCarga) (?type AS ?tipoCarga) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dsalepoint)
-    WHERE {
-        ?obs a ttp:CardChargeObservation .
-        ?obs ssn:observationResultTime ?time .
-        ?obs ssn:observedBy ?observedBy . 
-        ?obs ssn:featureOfInterest ?feature . 
-        ?obs ssn:observationResult ?sensorOutput . 
-        ?sensorOutput ssn:hasValue ?obsValue .
-        ?obsValue ttp:chargeTitle ?title .
-        ?obsValue ttp:chargeProfile ?profile .
-        ?obsValue ttp:chargeType ?type .
-        ?obs ssn:observedProperty ?property .
-        FILTER(month(?time)=8 && year(?time)=2013)
-    } LIMIT 100

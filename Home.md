@@ -8,6 +8,7 @@ If you want to cite this ontology, you can use the following reference
 
 We will be placing in this repository all types of examples of the recommended usage of this ontology.
 
-* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN](CRTM-SSN), _not deployed in practice yet_
+* Example of usage at Consorcio Regional de Transportes de Madrid (CRTM): [CRTM-SSN](CRTM-SSN)
+* Example of usage for some environmental sensors in Santander: [Santander](Santander)
 
 We will be also describing [modelling guidelines and recipes](Modelling Guidelines) and maintain an FAQ [FAQ](FAQ)

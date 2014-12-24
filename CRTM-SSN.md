@@ -30,47 +30,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
 
     {
-        "@context": {
-            "ssn": "http://purl.oclc.org/NET/ssnx/ssn#",
-            "estrn": "http://vocab.linkeddata.es/datosabiertos/def/transporte/transportePublico#",
-            "estrnttp": "http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#",
-            "crtm": "http://crtm.linkeddata.es/datosabiertos/recurso/transporte/",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-            "org": "http://www.w3.org/ns/org#",
-            "s": "http://schema.org/",
-            "dcterms": "http://purl.org/dc/terms/",
-            "ssn:observationResult": {
-                "@type": "@id"
-            },
-            "ssn:observedBy": {
-                "@type": "@id"
-            },
-            "ssn:hasValue": {
-                "@type": "@id"
-            },
-            "ssn:observedProperty": {
-                "@type": "@id"
-            },
-            "ssn:isPropertyOf": {
-                "@type": "@id"
-            },
-            "ssn:featureOfInterest": {
-                "@type": "@id"
-            },
-            "ssn:isProducedBy": {
-                "@type": "@id"
-            },
-            "ssn:observes": {
-                "@type": "@id"
-            },
-            "ssn:observationResultTime": {
-                "@type": "xsd:dateTime"
-            },
-            "estrnttp:validationType": {
-                "@type": "@id"
-            }
-        },
+        "@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContext.json","http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContext.json"],
         "@id": "crtm:observacion/111222333-2002-05-30T09:30:10+02:00",
         "@type": "estrnttp:CardValidationObservation",
         "dcterms:title": "Validación de tarjeta 111222333 en 2002-05-30T09:30:10+02:00",

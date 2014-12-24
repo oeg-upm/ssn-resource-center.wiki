@@ -27,8 +27,8 @@ The graphical view of the instances that would be generated of the previous onto
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
 ### JSON-LD
 
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample_reducedContext.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample_reducedContext.jsonld>
 
     {
         "@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContext.json","http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContext.json"],

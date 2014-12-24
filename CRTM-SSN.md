@@ -27,8 +27,11 @@ The graphical view of the instances that would be generated of the previous onto
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
 ### JSON-LD
 
+We provide two different possibilities:
 * <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
 * <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample_reducedContext.jsonld>
+
+The first one is providing the whole context inside the JSON-LD file, while the second one refers to the context that is stored in other files. The last one will not work for the time being in the JSON-LD playground, since it requires CORS to be enabled to work properly.
 
     {
         "@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContext.json","http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContext.json"],

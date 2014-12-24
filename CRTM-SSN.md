@@ -28,6 +28,7 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
 ### JSON-LD
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample_reducedContext.jsonld>
 
     {
         "@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContext.json","http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContext.json"],

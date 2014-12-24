@@ -224,7 +224,7 @@ The corresponding JSON-LD and RDF Turtle representations of the previous example
 <http://oeg-upm.github.io/ssn-resource-center/usage-examples/Santander/noiseSensorExample.jsonld>
 
     {
-        "@context": "https://github.com/oeg-upm/ssn-resource-center/blob/master/json-ld/ssnContext.json",
+        "@context": "https://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContext.json",
         "@id": "http://sandbox-ckan.localidata.com/dataset/real-time/resource/smartsantander/u7jcfa-fixed-t91/2014-12-11T172101000000Z",
         "@type": "ssn:Observation",
         "dcterms:title": "Observación realizada por el sensor urn:x-iot:smartsantander:u7jcfa:fixed:t91 en el instante de tiempo 2014-12-11T17:21:01.000000Z"@es,

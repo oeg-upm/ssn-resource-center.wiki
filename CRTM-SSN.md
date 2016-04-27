@@ -154,9 +154,10 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
     }
 
 #### Exploitation queries based on the characterization query above
-1. Query for obtaining the population segmented by age group. Segmentation of population group could be:
-Filtering based on the birth year
-FILTER( ?fechaNacimiento > "1991" ) .
+1. Filtering based on the birth year
 
+    `FILTER( ?fechaNacimiento > "1991" ) .`
 
+2. Filtering based on the document type (01=Spanish Document of Identification, 02=Passport, 03=Non-Spanish Document of Identification, 04=Residence Card).
 
+    `FILTER( ?tipoDocumento = "04" ) .`

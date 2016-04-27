@@ -94,7 +94,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 ## Query examples
 We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
 
-### A card validation query
+### Q01: A card validation query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
@@ -114,7 +114,7 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
         FILTER(month(?time)=8 && year(?time)=2013)
     } LIMIT 100
 
-### A card charge query
+### Q02: A card charge query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
 
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardChargeQueryExample.sparql>
@@ -134,7 +134,7 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
         FILTER(month(?time)=8 && year(?time)=2013)
     } LIMIT 100
 
-### Characterization of all users
+### Q03: Characterization of all users
 This SPARQL query returns the characteristics of all users such as document type, gender, birth date and address.
 The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
 
@@ -153,11 +153,25 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
         ?geometry geosparql:asWKT ?coordenadas .
     }
 
-#### Exploitation queries based on the characterization query above
-1. Filtering based on the birth year
+#### Possible exploitation based on the queries above
+1. Filtering based on the birth year.
+Add the characterization query (Q03) in the WHERE block with the following line:
 
     `FILTER( ?fechaNacimiento > "1991" ) .`
 
-2. Filtering based on the document type (01=Spanish Document of Identification, 02=Passport, 03=Non-Spanish Document of Identification, 04=Residence Card).
+2. Filtering based on the document type (01=Spanish Document of Identification, 02=Passport, 03=Non-Spanish Document of Identification, 04=Residence Card). Add the characterization query (Q03) in the WHERE block with the following line:
 
     `FILTER( ?tipoDocumento = "04" ) .`
+
+3. Query for checking users with special needs with subsidized profile (large families and people with disabilities).
+TODO
+
+4. Query on the distribution of users belong the frequency of recharge they did of their Smart card. This analysis provides information about the behavior of individuals in relation to the use of their smartcard. Combine Q02 with Q03.
+
+5. Filtering based on the individual type (01=Normal, 02=Senior Citizen, 03=Young People). For example, to filter only the trips by senior citizens, add the following line to Q01 inside the WHERE block:
+
+    `FILTER ( regex( ?profile, "02", "i") )`
+
+6. Filtering based on the mode of transport (02=Metro, 03=EMT, 04=RENFE). For example, to filter only the METRO trips, add the following line to Q01 inside the WHERE block:
+
+    `FILTER ( regex( ?observedBy, "02_", "i") )`

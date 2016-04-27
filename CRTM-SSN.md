@@ -133,3 +133,22 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
         ?obs ssn:observedProperty ?property .
         FILTER(month(?time)=8 && year(?time)=2013)
     } LIMIT 100
+
+### Characterization of all users
+This SPARQL query returns the characteristics of all users such as document type, gender, birth date and address.
+The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
+
+    SELECT ?idTarjeta ?tipoDocumento ?genero ?fechaNacimiento ?localidad ?provincia ?codigoPostal ?coordenadas 
+    WHERE {
+        ?usuario a ttp:Usuario .
+        ?usuario ttp:idTarjeta ?idTarjeta .
+        ?usuario ttp:tipoDocumento ?tipoDocumento .
+        ?usuario schema:gender ?genero .
+        ?usuario schema:birthDate ?fechaNacimiento .
+        ?usuario schema:address ?postalAddress .
+        ?postalAddress schema:addressRegion ?provincia .
+        ?postalAddress schema:addressLocality ?localidad .
+        ?postalAddress schema:postalCode ?codigoPostal .
+        ?postalAddress geosparql:hasGeometry ?geometry .
+        ?geometry geosparql:asWKT ?coordenadas .
+    }

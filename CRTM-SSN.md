@@ -152,3 +152,11 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
         ?postalAddress geosparql:hasGeometry ?geometry .
         ?geometry geosparql:asWKT ?coordenadas .
     }
+
+#### Exploitation queries based on the characterization query above
+1. Query for obtaining the population segmented by age group. Segmentation of population group could be:
+Filtering based on the birth year
+FILTER( ?fechaNacimiento > "1991" ) .
+
+
+

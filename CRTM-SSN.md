@@ -195,7 +195,7 @@ TODO
 
     `FILTER ( regex( ?observedBy, "02_", "i") )`
 
-### Q04: valid validation
+### Q04: valid validation for a given time period
 
     PREFIX dpay: <http://datos.crtm.es/recurso/transporte/validacion/dpaypoint/>
     PREFIX gsp: <http://www.opengis.net/ont/geosparql#>
@@ -237,14 +237,14 @@ TODO
             ?obs ssn:observedBy ?dPayPoint . 
             ?obs ssn:observationResult ?sensorOutput .
             ?sensorOutput ssn:hasValue ?obsValue .
-            FILTER (?time >= "2016-03-08"^^xsd:date && ?time < "2016-03-10"^^xsd:date)
+            # FILTER (?time >= "2016-03-08"^^xsd:date && ?time < "2016-03-10"^^xsd:date)
         }
         GRAPH <http://crtm.linkeddata.es/graph/data/dpaypoints> {
             ?dPayPoint gsp:hasGeometry/gsp:asWKT ?geometry .
         }
      } LIMIT 10
 
-### Q06: valid validations with coordinates
+### Q06: valid validations with coordinates for a given time period
 
     PREFIX dpay: <http://datos.crtm.es/recurso/transporte/validacion/dpaypoint/>
     PREFIX gsp: <http://www.opengis.net/ont/geosparql#>

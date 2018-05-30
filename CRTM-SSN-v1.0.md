@@ -1,6 +1,6 @@
 ## Usage of SSN at CRTM
 
-This page provides an example of how the SSN Ontology can be used for describing the validations that users do in the transport system of the region of Madrid with their transport card.
+This page provides an example of how the SSN Ontology can be used for describing the validations that users do in the transport system of the region of Madrid with their transport card. The work described below uses the SSN Ontology available at the following url http://purl.oclc.org/NET/ssnx/ssn#. This is **not the final version of the SSN Ontology** but the work developed by the W3C Semantic Sensor Networks Incubator Group (SSN-XG).
 
 We will focus for the time being on the Skeleton and Data parts of the SSN Ontology, which cover the main concepts that we need at this stage, namely the observations, sensor outputs, observation values, sensors, properties, and features of interest. These classes, and their corresponding properties, can be found in the central part of the following figure (which comes from the SSN Ontology final report):
 

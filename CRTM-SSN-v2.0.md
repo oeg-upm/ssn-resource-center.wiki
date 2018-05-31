@@ -1,6 +1,8 @@
 ## Usage of SSN at CRTM (CONTENT UNDER CONSTRUCTION)
 
-This page provides an example of how the SSN Ontology can be used for describing the validations that users do in the transport system of the region of Madrid with their transport card. The work described below uses the SSN Ontology, W3C Recommendation 19 October 2017, available at https://www.w3.org/TR/vocab-ssn/ 
+This page provides an example of how the SSN Ontology can be used for describing the validations that users do in the transport system of the region of Madrid with their transport card. The work described below uses the SSN Ontology, W3C Recommendation 19 October 2017, available at https://www.w3.org/TR/vocab-ssn/. 
+
+`Note that there was a previous version of these guidelines based on the earlier version of the SSN Ontology, which resulted from the W3C Incubator Group on Semantic Sensor Networks (https://github.com/oeg-upm/ssn-resource-center/wiki/CRTM-SSN-v1.0).`
 
 We will focus for the time being on the Skeleton and Data parts of the SSN Ontology, which cover the main concepts that we need at this stage, namely the observations, sensor outputs, observation values, sensors, properties, and features of interest. These classes, and their corresponding properties, can be found in Figure 1 "Overview of the SOSA classes and properties (observation perspective)" and  Figure 2 "Overview of the SSN classes and properties (observation perspective)":
 

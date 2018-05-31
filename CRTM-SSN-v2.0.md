@@ -14,15 +14,21 @@ Figure 2 - Overview of the SSN classes and properties (observation perspective)
 
 To facilitate the reading and understanding of the examples that follow, we will use the following diagram to represent the basic concepts that we will be making use of:
 
-TO BE DONE!!!
+Figure 3 - TO BE DONE!!!
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 
-TO BE DONE!!!
+Figure 4 - TO BE DONE!!!
 
 ## A transport card validation example
 
-TO BE DONE!!!
+Let us know imagine that a user with transport card number VAL_CF446342E9FD3D2FB6F16003EF28A3FD uses his card to enter into the Metro system in Madrid on July 7th, 2016, at 14:29, assuming that we are using the timezone GMT+02:00, using the sensor with number 02_L7_P21.
+
+The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
+
+Figure 5 - TO BE DONE!!!
+
+And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
 
 ### JSON-LD
 
@@ -147,7 +153,7 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
 
     SELECT ?idTarjeta ?tipoDocumento ?genero ?fechaNacimiento ?localidad ?provincia ?codigoPostal ?coordenadas 
     WHERE {
-        ?usuario a ttp:Usuario .
+        ?usuario a esttp:Usuario .
         ?usuario esttp:idTarjeta ?idTarjeta .
         ?usuario esttp:tipoDocumento ?tipoDocumento .
         ?usuario schema:gender ?genero .
@@ -159,3 +165,100 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
         ?postalAddress geosparql:hasGeometry ?geometry .
         ?geometry geosparql:asWKT ?coordenadas .
     }
+
+#### Possible exploitation based on the queries above
+1. Filtering based on the birth year.
+Add the characterization query (Q03) in the WHERE block with the following line:
+
+    `FILTER( ?fechaNacimiento > "1991" ) .`
+
+2. Filtering based on the document type (01=Spanish Document of Identification, 02=Passport, 03=Non-Spanish Document of Identification, 04=Residence Card). Add the characterization query (Q03) in the WHERE block with the following line:
+
+    `FILTER( ?tipoDocumento = "04" ) .`
+
+3. Query for checking users with special needs with subsidized profile (large families and people with disabilities).
+TODO
+
+4. Query on the distribution of users belong the frequency of recharge they did of their Smart card. This analysis provides information about the behavior of individuals in relation to the use of their smartcard. Combine Q02 with Q03.
+
+5. Filtering based on the individual type (01=Normal, 02=Senior Citizen, 03=Young People). For example, to filter only the trips by senior citizens, add the following line to Q01 inside the WHERE block:
+
+    `FILTER ( regex( ?profile, "02", "i") )`
+
+6. Filtering based on the mode of transport (02=Metro, 03=EMT, 04=RENFE). For example, to filter only the METRO trips, add the following line to Q01 inside the WHERE block:
+
+    `FILTER ( regex( ?observedBy, "02_", "i") )`
+
+### Q04: valid validation for a given time period
+
+    PREFIX dpay: <http://datos.crtm.es/recurso/transporte/validacion/dpaypoint/>
+    PREFIX gsp: <http://www.opengis.net/ont/geosparql#>
+    PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
+    PREFIX validacionInstancia: <http://crtm.linkeddata.es/recurso/transporte/validacion/> 
+    PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+    SELECT DISTINCT  ?hashTarjeta ?title ?perfil ?dPayPoint ?FechaYhora
+    FROM NAMED <http://crtm.linkeddata.es/graph/data/validaciones>
+    WHERE {
+        GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
+            ?obs a esttp:Validacion . 
+            ?obs sosa:resultTime ?FechaYhora.
+            ?obs sosa:madeBySensor ?dPayPoint .             
+            ?obs sosa:hasFeatureOfInterest ?hashTarjeta .
+			?obs sosa:hasResult ?instanciaValidacion
+            ?instanciaValidacion ttp:titulo ?title .
+            ?instanciaValidacion ttp:perfil ?perfil .
+            FILTER (?FechaYhora>= "2016-03-08"^^xsd:date && ?FechaYhora< "2016-03-10"^^xsd:date)
+        }
+    } LIMIT 10
+
+### Q05: obtain dPayPoints with their coordinates
+
+    PREFIX dpay: <http://datos.crtm.es/recurso/transporte/validacion/dpaypoint/>
+    PREFIX gsp: <http://www.opengis.net/ont/geosparql#>
+    PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
+    PREFIX validacionInstancia: <http://crtm.linkeddata.es/recurso/transporte/validacion/> 
+    PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+    SELECT DISTINCT ?dPayPoint ?geometry
+    FROM NAMED <http://crtm.linkeddata.es/graph/data/validaciones>
+    FROM NAMED <http://crtm.linkeddata.es/graph/data/dpaypoints>
+    WHERE {
+        GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
+            ?obs a esttp:Validacion . 
+            ?obs sosa:madeBySensor ?dPayPoint . 
+            # FILTER (?time >= "2016-03-08"^^xsd:date && ?time < "2016-03-10"^^xsd:date)
+        }
+        GRAPH <http://crtm.linkeddata.es/graph/data/dpaypoints> {
+            ?dPayPoint gsp:hasGeometry/gsp:asWKT ?geometry .
+        }
+     } LIMIT 10
+
+### Q06: valid validations with coordinates for a given time period
+
+    PREFIX dpay: <http://datos.crtm.es/recurso/transporte/validacion/dpaypoint/>
+    PREFIX gsp: <http://www.opengis.net/ont/geosparql#>
+    PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
+    PREFIX validacionInstancia: <http://crtm.linkeddata.es/recurso/transporte/validacion/> 
+    PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+    SELECT DISTINCT  ?hashTarjeta ?title ?perfil ?FechaYhora ?dPayPoint  ?coordenadas
+    FROM NAMED <http://crtm.linkeddata.es/graph/data/validaciones>
+    FROM NAMED <http://crtm.linkeddata.es/graph/data/dpaypoints>
+    WHERE {
+        GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
+            ?obs a esttp:Validacion . 
+            ?obs sosa:resultTime ?FechaYhora.
+            ?obs sosa:madeBySensor ?dPayPoint . 
+			?obs sosa:hasFeatureOfInterest ?hashTarjeta .
+            ?obs sosa:hasResult ?instanciaValidacion.
+            ?instanciaValidacion ttp:titulo ?title .
+            ?instanciaValidacion ttp:perfil ?perfil .
+            FILTER (?FechaYhora>= "2016-03-08"^^xsd:date && ?FechaYhora< "2016-03-10"^^xsd:date)
+        }
+        #OPTIONAL{ 
+        GRAPH <http://crtm.linkeddata.es/graph/data/dpaypoints> {
+            ?dPayPoint gsp:hasGeometry/gsp:asWKT ?coordenadas . 
+        }
+        #}
+    } LIMIT 10

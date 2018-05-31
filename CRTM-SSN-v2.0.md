@@ -34,14 +34,14 @@ This SPARQL query returns validation records. Each record includes: transport ca
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
-        ?obs a ttp:Validacion .
+        ?obs a esttp:Validacion .
         ?obs sosa:resultTime ?time .
         ?obs sosa:madeBySensor ?observedBy . 
         ?obs sosa:hasFeatureOfInterest ?feature . 
         ?obs sosa:hasResult ?obsValue .
-        ?obsValue ttp:titulo ?title .
-        ?obsValue ttp:perfil ?profile .
-        ?obsValue ttp:tipoValidacion ?type .
+        ?obsValue esttp:titulo ?title .
+        ?obsValue esttp:perfil ?profile .
+        ?obsValue esttp:tipoValidacion ?type .
         ?obs sosa:observedProperty ?property .
         FILTER(month(?time)=7 && year(?time)=2016)
     } LIMIT 100
@@ -53,14 +53,14 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
-        ?obs a ttp:XXX.
+        ?obs a esttp:XXX.
         ?obs sosa:resultTime ?time .
         ?obs sosa:madeBySensor ?observedBy . 
         ?obs sosa:hasFeatureOfInterest ?feature . 
         ?obs sosa:hasResult ?obsValue .
-        ?obsValue ttp:titulo ?title .
-        ?obsValue ttp:perfil ?profile .
-        ?obsValue ttp:tipoValidacion ?type .
+        ?obsValue esttp:titulo ?title .
+        ?obsValue esttp:perfil ?profile .
+        ?obsValue esttp:tipoValidacion ?type .
         ?obs sosa:observedProperty ?property .
         FILTER(month(?time)=7 && year(?time)=2016)
     } LIMIT 100
@@ -72,8 +72,8 @@ The graph for users is: http://crtm.linkeddata.es/graph/data/usuarios
     SELECT ?idTarjeta ?tipoDocumento ?genero ?fechaNacimiento ?localidad ?provincia ?codigoPostal ?coordenadas 
     WHERE {
         ?usuario a ttp:Usuario .
-        ?usuario ttp:idTarjeta ?idTarjeta .
-        ?usuario ttp:tipoDocumento ?tipoDocumento .
+        ?usuario esttp:idTarjeta ?idTarjeta .
+        ?usuario esttp:tipoDocumento ?tipoDocumento .
         ?usuario schema:gender ?genero .
         ?usuario schema:birthDate ?fechaNacimiento .
         ?usuario schema:address ?postalAddress .

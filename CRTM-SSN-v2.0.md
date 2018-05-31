@@ -24,6 +24,82 @@ TO BE DONE!!!
 
 TO BE DONE!!!
 
+### JSON-LD
+
+We provide two different possibilities:
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2_reducedContext.jsonld>
+
+The first one is providing the whole context inside the JSON-LD file, while the second one refers to the context that is stored in other files. The last one will not work for the time being in the JSON-LD playground, since it requires CORS to be enabled to work properly.
+
+	{
+		"@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContextV2.json",
+			"http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContextV2.json"],
+		"@id": "validacionInstancia:VAL_CF446342E9FD3D2FB6F16003EF28A3FD",
+		"@type": "esttp:Validacion",
+		"rdfs:comment": "VALIDACION tarjeta 0421BAF79E2B05C7CA3E39BEE4837E1A en 2016-07-01T14:29:58",
+		"sosa:madeBySensor": {
+			"@id":"ttpDpaypoint:02_L7_P21",
+			"@type":"esttp:CardValidationSensor"
+		},
+		"sosa:resultTime": "2016-07-01T14:29:58",
+		"sosa:observedProperty": {
+			"@id": "esttp:Entrada",
+			"@type": "sosa:ObservableProperty",
+			"ssn:isPropertyOf": "ttpHash:0421BAF79E2B05C7CA3E39BEE4837E1A"
+		},
+		"sosa:hasFeatureOfInterest": {
+			"@id":"ttpHash:0421BAF79E2B05C7CA3E39BEE4837E1A",
+			"@type":"esttp:TarjetaTransporte"
+		},
+		"sosa:hasResult": {
+			"@id": "validacionValor:VAL_CF446342E9FD3D2FB6F16003EF28A3FD",
+			"@type": "esttp:ValorValidacion",
+			"esttp:tipoValidacion": "http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono",
+			"esttp:titulo": "titulo:4107",
+			"esttp:perfil": "perfil:01"
+		}
+	}
+
+### Turtle
+
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2.ttl>
+
+	<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A>
+			a       <estrnttp:TarjetaTransporte> .
+
+	<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Entrada>
+			a       <http://www.w3.org/ns/sosa/ObservableProperty> ;
+			<http://www.w3.org/ns/ssn/isPropertyOf>
+					<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A> .
+
+	<http://crtm.linkeddata.es/recurso/transporte/validacion/VAL_CF446342E9FD3D2FB6F16003EF28A3FD>
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Validacion> ;
+			<http://www.w3.org/2000/01/rdf-schema#comment>
+					"VALIDACION tarjeta 0421BAF79E2B05C7CA3E39BEE4837E1A en 2016-07-01T14:29:58"^^<http://www.w3.org/2001/XMLSchema#string> ;
+			<http://www.w3.org/ns/sosa/hasFeatureOfInterest>
+					<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A> ;
+			<http://www.w3.org/ns/sosa/hasResult>
+					<http://crtm.linkeddata.es/recurso/transporte/validacion/valor/VAL_CF446342E9FD3D2FB6F16003EF28A3FD> ;
+			<http://www.w3.org/ns/sosa/madeBySensor>
+					<http://crtm.linkeddata.es/recurso/transporte/validacion/dpaypoint/02_L7_P21> ;
+			<http://www.w3.org/ns/sosa/observedProperty>
+					<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Entrada> ;
+			<http://www.w3.org/ns/sosa/resultTime>
+					"2016-07-01T14:29:58"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+	<http://crtm.linkeddata.es/recurso/transporte/validacion/dpaypoint/02_L7_P21>
+			a       <estrnttp:CardValidationSensor> .
+
+	<http://crtm.linkeddata.es/recurso/transporte/validacion/valor/VAL_CF446342E9FD3D2FB6F16003EF28A3FD>
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#ValorValidacion> ;
+			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#perfil>
+					"perfil:01"^^<http://www.w3.org/2001/XMLSchema#string> ;
+			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#tipoValidacion>
+					"http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono"^^<http://www.w3.org/2001/XMLSchema#string> ;
+			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#titulo>
+					"titulo:4107"^^<http://www.w3.org/2001/XMLSchema#string> .
+
 ## Query examples
 We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
 

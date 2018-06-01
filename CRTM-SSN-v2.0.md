@@ -16,7 +16,9 @@ Figure 2 - Overview of the SSN classes and properties (observation perspective)
 
 To facilitate the reading and understanding of the examples that follow, we will use the following diagram to represent the basic concepts that we will be making use of:
 
-Figure 3 - TO BE DONE!!!
+![An Excerpt of the Skeleton and Data parts of the SSN Ontology](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/W3CSSNOntology-Excerpt.png)
+
+Figure 3 - An Excerpt of the Skeleton and Data parts of the SSN Ontology
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 

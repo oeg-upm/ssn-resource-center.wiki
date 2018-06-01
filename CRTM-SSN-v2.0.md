@@ -22,6 +22,8 @@ Figure 3 - An Excerpt of the Skeleton and Data parts of the SSN Ontology
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 
+![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationOntology.png)
+
 Figure 4 - TO BE DONE!!!
 
 ## A transport card validation example
@@ -29,7 +31,7 @@ Figure 4 - TO BE DONE!!!
 Let us know imagine that a user with transport card number VAL_CF446342E9FD3D2FB6F16003EF28A3FD uses his card to enter into the Metro system in Madrid on July 7th, 2016, at 14:29, assuming that we are using the timezone GMT+02:00, using the sensor with number 02_L7_P21.
 
 The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
-
+![A Diagram of an example of a card validation](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationExample.png)
 Figure 5 - TO BE DONE!!!
 
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
@@ -206,7 +208,7 @@ TODO
             ?obs sosa:resultTime ?FechaYhora .
             ?obs sosa:madeBySensor ?dPayPoint .             
             ?obs sosa:hasFeatureOfInterest ?hashTarjeta .
-			?obs sosa:hasResult ?instanciaValidacion
+	    ?obs sosa:hasResult ?instanciaValidacion
             ?instanciaValidacion ttp:titulo ?title .
             ?instanciaValidacion ttp:perfil ?perfil .
             FILTER (?FechaYhora>= "2016-03-08"^^xsd:date && ?FechaYhora< "2016-03-10"^^xsd:date)
@@ -251,7 +253,7 @@ TODO
             ?obs a esttp:CardValidation . 
             ?obs sosa:resultTime ?FechaYhora.
             ?obs sosa:madeBySensor ?dPayPoint . 
-			?obs sosa:hasFeatureOfInterest ?hashTarjeta .
+	    ?obs sosa:hasFeatureOfInterest ?hashTarjeta .
             ?obs sosa:hasResult ?instanciaValidacion.
             ?instanciaValidacion ttp:titulo ?title .
             ?instanciaValidacion ttp:perfil ?perfil .

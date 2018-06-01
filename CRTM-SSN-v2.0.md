@@ -43,10 +43,9 @@ We provide two different possibilities:
 The first one is providing the whole context inside the JSON-LD file, while the second one refers to the context that is stored in other files. The last one will not work for the time being in the JSON-LD playground, since it requires CORS to be enabled to work properly.
 
 	{
-		"@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContextV2.json",
-			"http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContextV2.json"],
+		"@context": ["http://oeg-upm.github.io/ssn-resource-center/json-ld/ssnContextV2.json","http://oeg-upm.github.io/ssn-resource-center/json-ld/crtmContextV2.json"],
 		"@id": "validacionInstancia:VAL_CF446342E9FD3D2FB6F16003EF28A3FD",
-		"@type": "esttp:Validacion",
+		"@type": "esttp:CardValidation",
 		"rdfs:comment": "VALIDACION tarjeta 0421BAF79E2B05C7CA3E39BEE4837E1A en 2016-07-01T14:29:58",
 		"sosa:madeBySensor": {
 			"@id":"ttpDpaypoint:02_L7_P21",
@@ -64,7 +63,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 		},
 		"sosa:hasResult": {
 			"@id": "validacionValor:VAL_CF446342E9FD3D2FB6F16003EF28A3FD",
-			"@type": "esttp:ValorValidacion",
+			"@type": "esttp:CardValidationResult",
 			"esttp:tipoValidacion": "http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono",
 			"esttp:titulo": "titulo:4107",
 			"esttp:perfil": "perfil:01"
@@ -73,10 +72,8 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 
 ### Turtle
 
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2.ttl>
-
 	<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A>
-			a       <estrnttp:TarjetaTransporte> .
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#TarjetaTransporte> .
 
 	<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Entrada>
 			a       <http://www.w3.org/ns/sosa/ObservableProperty> ;
@@ -84,7 +81,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 					<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A> .
 
 	<http://crtm.linkeddata.es/recurso/transporte/validacion/VAL_CF446342E9FD3D2FB6F16003EF28A3FD>
-			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Validacion> ;
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#CardValidation> ;
 			<http://www.w3.org/2000/01/rdf-schema#comment>
 					"VALIDACION tarjeta 0421BAF79E2B05C7CA3E39BEE4837E1A en 2016-07-01T14:29:58"^^<http://www.w3.org/2001/XMLSchema#string> ;
 			<http://www.w3.org/ns/sosa/hasFeatureOfInterest>
@@ -99,10 +96,10 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 					"2016-07-01T14:29:58"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
 
 	<http://crtm.linkeddata.es/recurso/transporte/validacion/dpaypoint/02_L7_P21>
-			a       <estrnttp:CardValidationSensor> .
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#CardValidationSensor> .
 
 	<http://crtm.linkeddata.es/recurso/transporte/validacion/valor/VAL_CF446342E9FD3D2FB6F16003EF28A3FD>
-			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#ValorValidacion> ;
+			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#CardValidationResult> ;
 			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#perfil>
 					"perfil:01"^^<http://www.w3.org/2001/XMLSchema#string> ;
 			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#tipoValidacion>
@@ -120,7 +117,7 @@ This SPARQL query returns validation records. Each record includes: transport ca
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
-        ?obs a esttp:Validacion .
+        ?obs a esttp:CardValidation .
         ?obs sosa:resultTime ?time .
         ?obs sosa:madeBySensor ?observedBy . 
         ?obs sosa:hasFeatureOfInterest ?feature . 
@@ -139,7 +136,7 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
-        ?obs a esttp:XXX.
+        ?obs a esttp:XXX .
         ?obs sosa:resultTime ?time .
         ?obs sosa:madeBySensor ?observedBy . 
         ?obs sosa:hasFeatureOfInterest ?feature . 
@@ -205,8 +202,8 @@ TODO
     FROM NAMED <http://crtm.linkeddata.es/graph/data/validaciones>
     WHERE {
         GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
-            ?obs a esttp:Validacion . 
-            ?obs sosa:resultTime ?FechaYhora.
+            ?obs a esttp:CardValidation . 
+            ?obs sosa:resultTime ?FechaYhora .
             ?obs sosa:madeBySensor ?dPayPoint .             
             ?obs sosa:hasFeatureOfInterest ?hashTarjeta .
 			?obs sosa:hasResult ?instanciaValidacion
@@ -229,7 +226,7 @@ TODO
     FROM NAMED <http://crtm.linkeddata.es/graph/data/dpaypoints>
     WHERE {
         GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
-            ?obs a esttp:Validacion . 
+            ?obs a esttp:CardValidation . 
             ?obs sosa:madeBySensor ?dPayPoint . 
             # FILTER (?time >= "2016-03-08"^^xsd:date && ?time < "2016-03-10"^^xsd:date)
         }
@@ -251,7 +248,7 @@ TODO
     FROM NAMED <http://crtm.linkeddata.es/graph/data/dpaypoints>
     WHERE {
         GRAPH <http://crtm.linkeddata.es/graph/data/validaciones> { 
-            ?obs a esttp:Validacion . 
+            ?obs a esttp:CardValidation . 
             ?obs sosa:resultTime ?FechaYhora.
             ?obs sosa:madeBySensor ?dPayPoint . 
 			?obs sosa:hasFeatureOfInterest ?hashTarjeta .

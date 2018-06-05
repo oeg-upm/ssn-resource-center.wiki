@@ -24,15 +24,17 @@ We can now specialise this skeleton with the types of observations, sensors, pro
 
 ![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationOntology.png)
 
-Figure 4 - TO BE DONE!!!
+Figure 4 - A Diagram of the Card Validation Ontology, which extends the SSN Ontology
 
 ## A transport card validation example
 
 Let us know imagine that a user with transport card number VAL_CF446342E9FD3D2FB6F16003EF28A3FD uses his card to enter into the Metro system in Madrid on July 7th, 2016, at 14:29, assuming that we are using the timezone GMT+02:00, using the sensor with number 02_L7_P21.
 
-The graphical view of the instances that would be generated of the previous ontology is provided in the following figure 
+The graphical view of the instances that would be generated of the previous ontology is provided in the following figure
+ 
 ![A Diagram of an example of a card validation](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationExample.png)
-Figure 5 - TO BE DONE!!!
+
+Figure 5 - A Diagram of an example of a card validation
 
 And the corresponding JSON-LD and RDF Turtle representations of these instances are provided in the following code snippets and files: 
 
@@ -114,8 +116,7 @@ We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a 
 
 ### Q01: A card validation query
 This SPARQL query returns validation records. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
-**PENDIENTE DE AÑADIR FICHERO**
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardValidationQueryExample.sparql>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationQueryExample.sparql>
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
@@ -133,12 +134,11 @@ This SPARQL query returns validation records. Each record includes: transport ca
 
 ### Q02: A card charge query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
-**PENDIENTE DE AÑADIR FICHERO**
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/cardChargeQueryExample.sparql>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardChargeQueryExample.sparql>
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
-        ?obs a esttp:XXX .
+        ?obs a esttp:CardChargeObservation .
         ?obs sosa:resultTime ?time .
         ?obs sosa:madeBySensor ?observedBy . 
         ?obs sosa:hasFeatureOfInterest ?feature . 

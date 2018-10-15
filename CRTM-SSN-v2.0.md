@@ -57,18 +57,17 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 		},
 		"sosa:resultTime": "2016-07-01T14:29:58",
 		"sosa:observedProperty": {
-			"@id": "esttp:Entrada",
-			"@type": "sosa:ObservableProperty",
-			"ssn:isPropertyOf": "ttpHash:0421BAF79E2B05C7CA3E39BEE4837E1A"
+			"@id": "esttp:UserEntry",
+			"@type": "sosa:ObservableProperty"
 		},
 		"sosa:hasFeatureOfInterest": {
 			"@id":"ttpHash:0421BAF79E2B05C7CA3E39BEE4837E1A",
-			"@type":"esttp:TarjetaTransporte"
+			"@type":"esttp:TransportCard"
 		},
 		"sosa:hasResult": {
 			"@id": "validacionValor:VAL_CF446342E9FD3D2FB6F16003EF28A3FD",
 			"@type": "esttp:CardValidationResult",
-			"esttp:tipoValidacion": "http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono",
+			"esttp:validationType": "http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono",
 			"esttp:titulo": "titulo:4107",
 			"esttp:perfil": "perfil:01"
 		}
@@ -79,10 +78,8 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 	<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A>
 			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#TarjetaTransporte> .
 
-	<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Entrada>
-			a       <http://www.w3.org/ns/sosa/ObservableProperty> ;
-			<http://www.w3.org/ns/ssn/isPropertyOf>
-					<http://crtm.linkeddata.es/recurso/transporte/tarjeta-transporte-publico/0421BAF79E2B05C7CA3E39BEE4837E1A> .
+	<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#UserEntry>
+			a       <http://www.w3.org/ns/sosa/ObservableProperty> .
 
 	<http://crtm.linkeddata.es/recurso/transporte/validacion/VAL_CF446342E9FD3D2FB6F16003EF28A3FD>
 			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#CardValidation> ;
@@ -95,7 +92,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 			<http://www.w3.org/ns/sosa/madeBySensor>
 					<http://crtm.linkeddata.es/recurso/transporte/validacion/dpaypoint/02_L7_P21> ;
 			<http://www.w3.org/ns/sosa/observedProperty>
-					<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#Entrada> ;
+					<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#UserEntry> ;
 			<http://www.w3.org/ns/sosa/resultTime>
 					"2016-07-01T14:29:58"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
 
@@ -106,7 +103,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 			a       <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#CardValidationResult> ;
 			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#perfil>
 					"perfil:01"^^<http://www.w3.org/2001/XMLSchema#string> ;
-			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#tipoValidacion>
+			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#validationType>
 					"http://vocab.linkeddata.es/datosabiertos/kos/transporte/tipovalidacion/abono"^^<http://www.w3.org/2001/XMLSchema#string> ;
 			<http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#titulo>
 					"titulo:4107"^^<http://www.w3.org/2001/XMLSchema#string> .

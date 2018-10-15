@@ -2,7 +2,7 @@
 
 This page provides an example of how the [W3C SSN Ontology](https://www.w3.org/TR/vocab-ssn/), which is a W3C Recommendation from 19 October 2017, can be used for describing the validations that users do in the transport system of the region of Madrid with their transport card.  
 
-`Note that there was a previous version of these [guidelines](https://github.com/oeg-upm/ssn-resource-center/wiki/CRTM-SSN-v1.0) based on the earlier version of the SSN Ontology.`
+`Note that there was a previous version of these guidelines (https://github.com/oeg-upm/ssn-resource-center/wiki/CRTM-SSN-v1.0) based on the earlier version of the SSN Ontology.`
 
 We will focus for the time being on the Skeleton and Data parts of the SSN Ontology, which cover the main concepts that we need at this stage, namely the observations, sensor outputs, observation values, sensors, properties, and features of interest. These classes, and their corresponding properties, can be found in Figure 1 "Overview of the SOSA classes and properties (observation perspective)" and  Figure 2 "Overview of the SSN classes and properties (observation perspective)":
 
@@ -118,6 +118,9 @@ We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a 
 This SPARQL query returns validation records. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationQueryExample.sparql>
 
+    PREFIX estp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico#>
+    PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
+    PREFIX sosa: <http://www.w3.org/ns/sosa/>
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
         ?obs a esttp:CardValidation .

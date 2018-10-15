@@ -16,13 +16,13 @@ Figure 2 - Overview of the SSN classes and properties (observation perspective)
 
 To facilitate the reading and understanding of the examples that follow, we will use the following diagram to represent the basic concepts that we will be making use of:
 
-![An Excerpt of the Skeleton and Data parts of the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CSSNOntology-Excerpt.png)
+![An Excerpt of the Skeleton and Data parts of the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/images/W3CSSNOntology-Excerpt.png)
 
 Figure 3 - An Excerpt of the Skeleton and Data parts of the SSN Ontology
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 
-![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationOntology.png)
+![A Diagram of the Card Validation Ontology, which extends the SSN Ontology](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/images/W3CCardValidationOntology.png)
 
 Figure 4 - A Diagram of the Card Validation Ontology, which extends the SSN Ontology
 
@@ -32,7 +32,7 @@ Let us know imagine that a user with transport card number VAL_CF446342E9FD3D2FB
 
 The graphical view of the instances that would be generated of the previous ontology is provided in the following figure
  
-![A Diagram of an example of a card validation](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationExample.png)
+![A Diagram of an example of a card validation](https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/examples/W3CCardValidationExample.png)
 
 Figure 5 - A Diagram of an example of a card validation
 
@@ -41,8 +41,8 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
 ### JSON-LD
 
 We provide two different possibilities:
-* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2.jsonld>
-* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExampleV2_reducedContext.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/examples/validationExampleV2.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/examples/validationExampleV2_reducedContext.jsonld>
 
 The first one is providing the whole context inside the JSON-LD file, while the second one refers to the context that is stored in other files. The last one will not work for the time being in the JSON-LD playground, since it requires CORS to be enabled to work properly.
 
@@ -112,11 +112,11 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 					"titulo:4107"^^<http://www.w3.org/2001/XMLSchema#string> .
 
 ## Query examples
-We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
+We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from several months (_**dates to be specified**_). The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
 
 ### Q01: A card validation query
 This SPARQL query returns validation records. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardValidationQueryExample.sparql>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/queries/W3CCardValidationQueryExample.sparql>
 
     PREFIX estp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico#>
     PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
@@ -137,7 +137,7 @@ This SPARQL query returns validation records. Each record includes: transport ca
 
 ### Q02: A card charge query
 This SPARQL query returns 100 validation records for August 2013. Each record includes: transport card id, charge title, charge type, charge profile, observed property, timestamp, and charge point.
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/W3CCardChargeQueryExample.sparql>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/queries/W3CCardChargeQueryExample.sparql>
 
     SELECT DISTINCT (?feature AS ?idTitulo) (?title AS ?tituloValidacion) (?type AS ?tipoValidacion) (?profile as ?perfil) (?property AS ?propiedad) (?time AS ?fecha) (?observedBy AS ?dpaypoint)
     WHERE {
@@ -185,7 +185,7 @@ Add the characterization query (Q03) in the WHERE block with the following line:
 3. Query for checking users with special needs with subsidized profile (large families and people with disabilities).
 TODO
 
-4. Query on the distribution of users belong the frequency of recharge they did of their Smart card. This analysis provides information about the behavior of individuals in relation to the use of their smartcard. Combine Q02 with Q03.
+4. Query on the distribution of users belong the frequency of recharge they did of their Smart card. This analysis provides information about the behavior of individuals in relation to the use of their transport card. Combine Q02 with Q03.
 
 5. Filtering based on the individual type (01=Normal, 02=Senior Citizen, 03=Young People). For example, to filter only the trips by senior citizens, add the following line to Q01 inside the WHERE block:
 

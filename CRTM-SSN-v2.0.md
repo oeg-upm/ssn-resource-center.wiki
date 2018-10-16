@@ -241,6 +241,7 @@ TODO
 
 ### Q06: valid validations with coordinates for a given time period
 <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v2/queries/Q06_W3CValidValidationsWithCoordinatesPeriod.sparql>
+
 	PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
 	PREFIX esttp: <http://vocab.linkeddata.es/datosabiertos/def/transporte/transporte-publico/tarjeta#>
 	PREFIX sosa: <http://www.w3.org/ns/sosa/>

@@ -8,7 +8,7 @@ We will focus for the time being on the Skeleton and Data parts of the SSN Ontol
 
 To facilitate the reading and understanding of the examples that follow, we will use the following diagram to represent the basic concepts that we will be making use of:
 
-![An Excerpt of the Skeleton and Data parts of the SSN Ontology](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/SSNOntology-excerpt.png)
+![An Excerpt of the Skeleton and Data parts of the SSN Ontology](http://oeg-upm.github.io/ssn-resource-center/usage-examples/CRTM/v1/images/SSNOntology-excerpt.png)
 
 We can now specialise this skeleton with the types of observations, sensors, properties and observation values that we have to deal with in the case of the CRTM transport card validation, something that is applicable to most of the current transport systems deployed nowadays that make use of smart transport cards.
 
@@ -28,8 +28,8 @@ And the corresponding JSON-LD and RDF Turtle representations of these instances 
 ### JSON-LD
 
 We provide two different possibilities:
-* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.jsonld>
-* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample_reducedContext.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v1/examples/validationExample.jsonld>
+* <https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v1/examples/validationExample_reducedContext.jsonld>
 
 The first one is providing the whole context inside the JSON-LD file, while the second one refers to the context that is stored in other files. The last one will not work for the time being in the JSON-LD playground, since it requires CORS to be enabled to work properly.
 
@@ -67,7 +67,7 @@ The first one is providing the whole context inside the JSON-LD file, while the 
 
 ### Turtle
 
-<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/validationExample.ttl>
+<https://github.com/oeg-upm/ssn-resource-center/blob/master/usage-examples/CRTM/v1/examples/validationExample.ttl>
 
     @prefix dc: <http://purl.org/dc/terms/> .
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -92,7 +92,9 @@ The first one is providing the whole context inside the JSON-LD file, while the 
     <http://crtm.linkeddata.es/datosabiertos/recurso/transporte/ttp/111222333> a <http://vocab.linkeddata.es/datosabiertos/def/transporte/tarjetaTransportePublico#TarjetaTransporte> .
 
 ## Query examples
+### # **DATA IN NO LONGER AVAILABLE**
 We have set up a [SPARQL endpoint](http://crtm.linkeddata.es/sparql) to query a data sample containing card validations and card charges from August 2013 to July 2014 (both included) for 5.800 users. The IRI of the card validations graph is http://crtm.linkeddata.es/graph/data/validaciones. The IRI of the card charges graph is http://crtm.linkeddata.es/graph/data/cargas. 
+### # **DATA IN NO LONGER AVAILABLE**
 
 ### Q01: A card validation query
 This SPARQL query returns validation records. Each record includes: transport card id, validation title, validation type, validation profile, observed property, timestamp, and validation point.

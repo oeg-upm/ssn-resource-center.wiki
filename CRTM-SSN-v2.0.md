@@ -127,7 +127,7 @@ This SPARQL query returns validation records. Each record includes: transport ca
         ?obs sosa:hasResult ?obsValue .
         ?obsValue esttp:titulo ?title .
         ?obsValue esttp:perfil ?profile .
-        ?obsValue esttp:tipoValidacion ?type .
+        ?obsValue esttp:validationType ?type .
         ?obs sosa:observedProperty ?property .
         FILTER(month(?time)=7 && year(?time)=2016)
     } LIMIT 100
@@ -148,7 +148,7 @@ This SPARQL query returns 100 validation records for August 2013. Each record in
 		?obs sosa:hasResult ?obsValue .
 		?obsValue esttp:titulo ?title .
 		?obsValue esttp:perfil ?profile .
-		?obsValue esttp:tipoValidacion ?type .
+		?obsValue esttp:validationType ?type .
 		?obs sosa:observedProperty ?property .
 		FILTER(month(?time)=7 && year(?time)=2016)
 	} LIMIT 100
